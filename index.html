@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Brand Moodboard - Creativity × Technology</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.1em;
+        }
+        
+        .moodboard {
+            padding: 3rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            border-radius: 2px;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .colors-grid {
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        }
+        
+        .typography-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .vibes-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        
+        .symbols-grid {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .color-card {
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .color-swatch::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.3), transparent);
+            z-index: -1;
+        }
+        
+        .color-name {
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .color-hex {
+            color: rgba(255, 255, 255, 0.7);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+        
+        .typography-card {
+            text-align: center;
+        }
+        
+        .font-display {
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .font-name {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .font-usage {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        .vibe-card {
+            text-align: center;
+        }
+        
+        .vibe-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .vibe-title {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .vibe-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .symbol-card {
+            text-align: center;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .symbol-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .symbol-name {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .symbol-meaning {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+        
+        .manifesto-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .manifesto-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: white;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .manifesto-author {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .floating:nth-child(2) { animation-delay: -1s; }
+        .floating:nth-child(3) { animation-delay: -2s; }
+        
+        @media (max-width: 768px) {
+            .moodboard {
+                padding: 2rem 0.5rem;
+            }
+            
+            .card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Content Brand Moodboard</h1>
+        <div class="subtitle">Creativity × Technology</div>
+    </div>
+    
+    <div class="moodboard">
+        <div class="manifesto-card">
+            <div class="manifesto-quote">
+                "I want to create content that merges creativity and technology, showing how design and web development can work hand in hand to solve problems and inspire new possibilities."
+            </div>
+            <div class="manifesto-author">— Your Content Manifesto</div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Color Palette</h2>
+            <div class="grid colors-grid">
+                <div class="card color-card floating">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+                    <div class="color-name">Digital Purple</div>
+                    <div class="color-hex">#667eea → #764ba2</div>
+                </div>
+                <div class="card color-card floating">
+                    <div class="color-swatch" style="background: #ff6b6b;"></div>
+                    <div class="color-name">Creative Coral</div>
+                    <div class="color-hex">#ff6b6b</div>
+                </div>
+                <div class="card color-card floating">
+                    <div class="color-swatch" style="background: #4ecdc4;"></div>
+                    <div class="color-name">Tech Teal</div>
+                    <div class="color-hex">#4ecdc4</div>
+                </div>
+                <div class="card color-card floating">
+                    <div class="color-swatch" style="background: #45b7d1;"></div>
+                    <div class="color-name">Innovation Blue</div>
+                    <div class="color-hex">#45b7d1</div>
+                </div>
+                <div class="card color-card floating">
+                    <div class="color-swatch" style="background: #f9ca24;"></div>
+                    <div class="color-name">Spark Yellow</div>
+                    <div class="color-hex">#f9ca24</div>
+                </div>
+                <div class="card color-card floating">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #667eea, #4ecdc4);"></div>
+                    <div class="color-name">Fusion Gradient</div>
+                    <div class="color-hex">Multi-tone</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Typography</h2>
+            <div class="grid typography-grid">
+                <div class="card typography-card">
+                    <div class="font-display" style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600;">Creative Headlines</div>
+                    <div class="font-name">Playfair Display</div>
+                    <div class="font-usage">For inspiring titles and elegant emphasis</div>
+                </div>
+                <div class="card typography-card">
+                    <div class="font-display" style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 500;">Clean & Modern Body</div>
+                    <div class="font-name">Inter</div>
+                    <div class="font-usage">For readable content and professional clarity</div>
+                </div>
+                <div class="card typography-card">
+                    <div class="font-display" style="font-family: 'JetBrains Mono', monospace; font-size: 1.2rem;">console.log('code');</div>
+                    <div class="font-name">JetBrains Mono</div>
+                    <div class="font-usage">For technical content and developer vibes</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Visual Symbols & Icons</h2>
+            <div class="grid symbols-grid">
+                <div class="card symbol-card floating">
+                    <div class="symbol-icon">⚡</div>
+                    <div class="symbol-name">Energy</div>
+                    <div class="symbol-meaning">Spark of inspiration and dynamic innovation</div>
+                </div>
+                <div class="card symbol-card floating">
+                    <div class="symbol-icon">🔗</div>
+                    <div class="symbol-name">Connection</div>
+                    <div class="symbol-meaning">Linking creativity with technology</div>
+                </div>
+                <div class="card symbol-card floating">
+                    <div class="symbol-icon">🌟</div>
+                    <div class="symbol-name">Possibility</div>
+                    <div class="symbol-meaning">Unlimited creative potential</div>
+                </div>
+                <div class="card symbol-card floating">
+                    <div class="symbol-icon">🔮</div>
+                    <div class="symbol-name">Innovation</div>
+                    <div class="symbol-meaning">Forward-thinking and experimental</div>
+                </div>
+                <div class="card symbol-card floating">
+                    <div class="symbol-icon">🎨</div>
+                    <div class="symbol-name">Creativity</div>
+                    <div class="symbol-meaning">Artistic expression meets function</div>
+                </div>
+                <div class="card symbol-card floating">
+                    <div class="symbol-icon">⚙️</div>
+                    <div class="symbol-name">Engineering</div>
+                    <div class="symbol-meaning">Technical skill and problem-solving</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Brand Vibes & Aesthetics</h2>
+            <div class="grid vibes-grid">
+                <div class="card vibe-card floating">
+                    <div class="vibe-icon">✨</div>
+                    <div class="vibe-title">Inspiring & Approachable</div>
+                    <div class="vibe-description">Content that sparks curiosity while remaining accessible to all skill levels</div>
+                </div>
+                <div class="card vibe-card floating">
+                    <div class="vibe-icon">🚀</div>
+                    <div class="vibe-title">Innovative & Forward-Thinking</div>
+                    <div class="vibe-description">Pushing boundaries and exploring new possibilities in design and tech</div>
+                </div>
+                <div class="card vibe-card floating">
+                    <div class="vibe-icon">🎯</div>
+                    <div class="vibe-title">Playful yet Professional</div>
+                    <div class="vibe-description">Balancing creative fun with clear, actionable insights</div>
+                </div>
+                <div class="card vibe-card floating">
+                    <div class="vibe-icon">🌈</div>
+                    <div class="vibe-title">Inclusive & Empowering</div>
+                    <div class="vibe-description">Breaking down barriers between "artists" and "coders" — everyone can innovate</div>
+                </div>
+                <div class="card vibe-card floating">
+                    <div class="vibe-icon">🔥</div>
+                    <div class="vibe-title">Energetic & Motivating</div>
+                    <div class="vibe-description">Content that leaves people feeling energized and ready to create</div>
+                </div>
+                <div class="card vibe-card floating">
+                    <div class="vibe-icon">🎪</div>
+                    <div class="vibe-title">Community-Centered</div>
+                    <div class="vibe-description">Building spaces where collaboration and learning feel natural</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Add subtle interactivity
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Add dynamic gradient animation to hero
+        const hero = document.querySelector('.hero');
+        let hue = 240;
+        
+        setInterval(() => {
+            hue = (hue + 1) % 360;
+            document.body.style.background = `linear-gradient(135deg, hsl(${hue}, 60%, 65%) 0%, hsl(${hue + 30}, 50%, 60%) 100%)`;
+        }, 100);
+    </script>
+</body>
+</html>
